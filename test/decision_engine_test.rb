@@ -161,8 +161,8 @@ class DecisionEngineTest < Minitest::Test
   end
 
   def test_missing_api_key_raises_configuration_error
-    original_decision = ENV.delete("DECISION_API_KEY")
-    original_typesafe = ENV.delete("TYPESAFE_API_KEY")
+    env_keys = %w[DECISION_API_KEY TYPESAFE_API_KEY JINA_API_KEY DECISION_PROVIDER]
+    saved = env_keys.each_with_object({}) { |k, h| h[k] = ENV.delete(k) }
 
     client = Yenilik::DecisionClient.new
     assert_raises(Yenilik::DecisionClient::ConfigurationError) do
@@ -174,8 +174,7 @@ class DecisionEngineTest < Minitest::Test
       )
     end
   ensure
-    ENV["DECISION_API_KEY"] = original_decision if original_decision
-    ENV["TYPESAFE_API_KEY"] = original_typesafe if original_typesafe
+    saved&.each { |k, v| ENV[k] = v unless v.nil? }
   end
 
   def test_fails_closed_when_probabilities_contain_extra_keys_or_non_numeric_values
