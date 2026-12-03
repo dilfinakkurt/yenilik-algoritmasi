@@ -1,0 +1,24 @@
+# Environment & secrets
+.env
+.env.*
+*.key
+*.pem
+credentials.json
+
+# Ruby / test artifacts
+*.gem
+*.rbc
+.bundle/
+vendor/bundle/
+coverage/
+tmp/
+log/
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
